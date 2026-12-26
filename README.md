@@ -1,9 +1,24 @@
 # Debian on 2013 Macbook Pro [Full Setup]
+Full post-installation setup (wifi card, function keys, etc) for Debian linux (and other distributions) on 2013 Macbook pro (A1502).
 
+- [Wifi card](#wifi_card)
+- [Keyboard Backlight](#kbd_backlight)
+    - [Prerequisites](#kbd_prereq)
+    - [Temporary Fix](#kbd_temp)
+    - [Bind Backlight Keys (Permanent Fix)](#kbd_perm)
+- [Screen Backlight](#scr_backlight)
+    - [Prerequisites](#scr_prereq)
+    - [Temporary Fix](#scr_temp)
+    - [Bind Backlight Keys (Permanent Fix)](#scr_perm)
+- [Media Keys](#media)
+
+
+<a id=wifi_card></a>
 ## Wifi Card (BCM4360)
 
+<a id=kbd></a>
 ## Keyboard Backlight
-
+<a id=kbd_prereq></a>
 ### Prerequisites
 First, check that the backlight is detected:
 ```bash
@@ -20,7 +35,7 @@ smc::kbd_backlight
 ```
 If you do not see ```smc::kbd_backlight```, replace every instance of ```smc::kbd_backlight``` your detected backlight.
 
-
+<a id=kbd_temp></a>
 ### Temporary fix
 Now we ```cd``` into this directory:
 ```bash
@@ -44,7 +59,7 @@ To get a specific brightness level, use the following command, where [VALUE] is 
 echo [VALUE] > brightness
 ```
 
-
+<a id=kbd_perm></a>
 ### Bind Backlight Keys (Full Fix)
 Changing the keyboard backlight requires root permissions. This is dangerous for a system, as running random commands as root can completely brick a computer. So, we have to change the permissions of this file so that applications such as brightnessctl can modify it.
 
@@ -136,9 +151,9 @@ Here are some examples of other configurations:
 ```
 Log out and log back in to see these changes.
 
-
-
+<a id=scr_backlight></a>
 ## Screen Backlight
+<a id=scr_prereq></a>
 ### Prerequisites
 This process is exactly the same as the one for the keyboard backlight. First, we find the screen backlight device, and hence the file that controls the screen brightness:
 ```bash
@@ -149,6 +164,8 @@ In this case, the output is:
 intel_backlight
 ```
 ---
+
+<a id=scr_temp></a>
 ### Temporary Fix
 Refer to the section on the keyboard backlight for an in-depth explanation and additional examples.
 
@@ -168,6 +185,7 @@ As root, run the following command, where [VALUE] is an integer less than or equ
 echo [VALUE] > brightness
 ```
 
+<a id=scr_perm></a>
 ### Bind Brightness Keys (Permanent Fix)
 Refer to the section on the keyboard backlight for an in-depth explanation.
 
@@ -236,6 +254,7 @@ Device ‘intel_backlight’ of class ‘backlight’:
 	Current brightness: 7 (1%)
 	Max brightness: 1388
 ```
-## Media Keys
 
+<a id=media></a>
+## Media Keys
 

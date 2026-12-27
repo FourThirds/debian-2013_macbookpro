@@ -16,7 +16,7 @@ Full post-installation setup (wifi card, function keys, etc) for Debian linux (a
     - [Bind Backlight Keys (Permanent Fix)](#scr_perm)
 - [Media Keys](#media)
 
-
+---
 <a id=wifi_card></a>
 ## Wifi Card (BCM4360)
 
@@ -30,11 +30,12 @@ You should see:
 ```
 3:00.0 Network controller: Broadcom Inc. and subsidiaries BCM4360 802.11ac Dual Band Wireless Network Adapter (rev 03)
 ```
-
+---
 <a id=issue_no-internet></a>
 #### Issue: No Internet Access
 If you do not have access to the internet out of the box, connect your phone to your Macbook and use the tethering option. This will turn your phone into the network adapter.
 
+---
 <a id=issue_sys-clock></a>
 #### Issue: System Clock Not Synchronized
 First, check which time/date services are active with:
@@ -85,9 +86,10 @@ System clock synchronized: yes
           RTC in local TZ: no
 ```
 
-
+---
 <a id=wifi_driver></a>
 ### Install BCM4360 Driver
+
 The driver for BCM4360 is proprietary. For debian Trixie, add these lines to ```/etc/apt/sources.list```:
 ```
 deb https://deb.debian.org/debian/ trixie contrib main non-free non-free-firmware

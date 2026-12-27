@@ -115,7 +115,7 @@ Reboot to see the changes.
 
 If you ever have issues with the wifi card randomly disabling itself, just run ```modprobe wl``` and it should work again.
 
-<a id=kbd></a>
+<a id=kbd_backlight></a>
 ## Keyboard Backlight
 <a id=kbd_prereq></a>
 ### Prerequisites

@@ -2,6 +2,10 @@
 Full post-installation setup (wifi card, function keys, etc) for Debian linux (and other distributions) on 2013 Macbook pro (A1502).
 
 - [Wifi card](#wifi_card)
+    - [Prerequisites](#wifi_prereq)
+        - [Issue: No Internet Access](#issue_no-internet)
+        - [Issue: System Clock Not Synchronized](#issue_sys-clock)
+    - [Install Driver](#wifi_driver)
 - [Keyboard Backlight](#kbd_backlight)
     - [Prerequisites](#kbd_prereq)
     - [Temporary Fix](#kbd_temp)
@@ -15,6 +19,99 @@ Full post-installation setup (wifi card, function keys, etc) for Debian linux (a
 
 <a id=wifi_card></a>
 ## Wifi Card (BCM4360)
+
+<a id=wifi_prereq></a>
+### Prerequisites
+First, check which wifi card you have with:
+```bash
+lspci | grep "Network controller"
+```
+You should see:
+```
+3:00.0 Network controller: Broadcom Inc. and subsidiaries BCM4360 802.11ac Dual Band Wireless Network Adapter (rev 03)
+```
+
+<a id=issue_no-internet></a>
+#### Issue: No Internet Access
+If you do not have access to the internet out of the box, connect your phone to your Macbook and use the tethering option. This will turn your phone into the network adapter.
+
+<a id=issue_sys-clock></a>
+#### Issue: System Clock Not Synchronized
+First, check which time/date services are active with:
+```bash
+timedatectl status
+```
+Check whether ```System clock synchronized``` and ```NTP service``` are active.
+
+If they are not, first manually set the date and time with:
+```bash
+timedatectl set-time [TIME]
+```
+The format for [TIME] is "YYYY-MM-DD hh:mm:ss", for example: "2026-12-27 14:29:13"
+
+Then, search up NTP servers for your time zone, for example from [ntppool.org](https://www.ntppool.org/en/), and add the servers to /etc/systemd/timesyncd.conf.
+```bash
+cd /etc/systemd
+```
+```bash
+nano timesyncd.conf
+```
+
+For example, this config uses Norwiegian server as the default, and Swedish ones as fallback. You can copy this config and change the two-letter country codes to ones of your choice.
+```
+[TIME]
+NTP=0.no.pool.ntp.org 1.no.pool.ntp.org 2.no.pool.ntp.org 3.no.pool.ntp.org 
+FallbackNTP=0.se.pool.ntp.org 1.se.pool.ntp.org 2.se.pool.ntp.org 3.se.pool.ntp.org 
+```
+
+Now turn on the service with:
+```bash
+sudo timedatectl set-ntp true
+```
+
+Check whether it worked:
+```bash
+timedatectl status
+```
+
+The output should look like this:
+```
+               Local time: Sun 2026-12-27 14:51:20 CET
+           Universal time: Sun 2026-12-27 13:51:20 UTC
+                 RTC time: Sun 2026-12-27 13:51:21
+                Time zone: Europe/Oslo (CET, +0100)
+System clock synchronized: yes
+              NTP service: active
+          RTC in local TZ: no
+```
+
+
+<a id=wifi_driver></a>
+### Install BCM4360 Driver
+The driver for BCM4360 is proprietary. For debian Trixie, add these lines to ```/etc/apt/sources.list```:
+```
+deb https://deb.debian.org/debian/ trixie contrib main non-free non-free-firmware
+deb-src https://deb.debian.org/debian/ trixie contrib main non-free non-free-firmware 
+```
+Now to install the driver, run:
+```bash
+sudo apt update
+```
+```bash
+sudo apt install linux-headers-$(uname -r|sed 's,[^-]*-[^-]*-,,') broadcom-sta-dkms
+```
+Lastly, remove any conflicting divers with:
+```bash
+modprobe -r b44 b43 b43legacy ssb brcmsmac
+```
+Now enable the driver:
+```bash
+modprobe wl
+```
+
+Reboot to see the changes.
+
+If you ever have issues with the wifi card randomly disabling itself, just run ```modprobe wl``` and it should work again.
 
 <a id=kbd></a>
 ## Keyboard Backlight
